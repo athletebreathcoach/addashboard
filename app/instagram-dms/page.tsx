@@ -269,156 +269,126 @@ export default function InstagramDMsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
-          <h1 className="text-3xl font-bold text-white gradient-text font-sans tracking-tight">
+          <h1 className="text-4xl font-bold text-[var(--foreground)] gradient-text mb-2">
             Instagram DMs
           </h1>
-          <p className="text-gray-400 mt-2">
+          <p className="text-[var(--muted-foreground)] text-lg">
             Track and manage your Instagram conversations
           </p>
         </div>
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-3">
-            <label className="text-sm font-medium text-gray-400">Active Funnel:</label>
-            <select
-              value={activeFunnel}
-              onChange={(e) => setActiveFunnelName(e.target.value)}
-              className="px-4 py-2 glass border border-white/10 rounded-xl text-white bg-transparent focus:ring-2 focus:ring-[var(--primary)] focus:border-[var(--primary)]/50 transition-all"
-            >
-              <option value="">No Active Funnel</option>
-              {uniqueFunnels.map(funnel => (
-                <option key={funnel} value={funnel}>
-                  {funnel}
-                </option>
-              ))}
-            </select>
-            <button
-              onClick={() => setShowFunnelModal(true)}
-              className="px-3 py-2 text-[var(--primary)] hover:opacity-90 transition-colors"
-              title="Add New Funnel"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
-            </button>
+        
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          {/* Active Funnel Selector */}
+          <div className="flex items-center gap-3">
+            <label className="text-sm font-medium text-[var(--muted-foreground)] whitespace-nowrap">
+              Active Funnel:
+            </label>
+            <div className="flex items-center gap-2">
+              <select
+                value={activeFunnel}
+                onChange={(e) => setActiveFunnelName(e.target.value)}
+                className="px-4 py-2 glass border border-[var(--border)]/50 rounded-xl text-[var(--foreground)] bg-transparent focus:ring-2 focus:ring-[var(--primary)] focus:border-[var(--primary)]/50 transition-all min-w-[200px]"
+              >
+                <option value="">No Active Funnel</option>
+                {uniqueFunnels.map(funnel => (
+                  <option key={funnel} value={funnel}>
+                    {funnel}
+                  </option>
+                ))}
+              </select>
+              <button
+                onClick={() => setShowFunnelModal(true)}
+                className="p-2 text-[var(--primary)] hover:bg-[var(--primary)]/10 rounded-lg transition-all"
+                title="Add New Funnel"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+              </button>
+            </div>
           </div>
-          <button
-            onClick={async () => {
-              console.log('🧪 Testing API funnel get/set...');
-              try {
-                // Test GET
-                const getResponse = await fetch('/api/instagram-dms/active-funnel');
-                const getData = await getResponse.json();
-                console.log('📥 Current funnel from API:', getData);
-                
-                // Test SET with a test value
-                const testFunnel = 'Test Funnel ' + Date.now();
-                const setResponse = await fetch('/api/instagram-dms/active-funnel', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ funnel: testFunnel }),
-                });
-                const setData = await setResponse.json();
-                console.log('📤 Set funnel result:', setData);
-                
-                // Test GET again
-                const getResponse2 = await fetch('/api/instagram-dms/active-funnel');
-                const getData2 = await getResponse2.json();
-                console.log('📥 Funnel after set:', getData2);
-                
-                alert(`API Test Complete!\nBefore: ${getData.activeFunnel}\nSet: ${testFunnel}\nAfter: ${getData2.activeFunnel}`);
-              } catch (error) {
-                console.error('❌ API test failed:', error);
-                alert('API test failed - check console');
-              }
-            }}
-            className="text-white px-4 py-2 rounded-xl text-sm font-medium flex items-center space-x-2 shadow-lg hover:scale-105 transition-all"
-            style={{background: 'var(--gradient-4)'}}
-          >
-            <span>🧪</span>
-            <span>Test API</span>
-          </button>
-          <button
-            onClick={() => setShowAddModal(true)}
-            className="text-white px-6 py-3 rounded-2xl text-sm font-medium flex items-center space-x-3 shadow-2xl hover:scale-105 transition-all glow"
-            style={{background: 'var(--gradient-2)'}}
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            <span>Add User</span>
-          </button>
+          
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-        <div className="glass rounded-2xl p-6 border border-white/10">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-400">
-                {activeFunnel ? `${activeFunnel} Conversations` : 'Total Conversations'}
-              </p>
-              <p className="text-2xl font-bold text-white">{statsUsers.length}</p>
-            </div>
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{background: 'var(--gradient-4)'}}>
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      {/* Main Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl hover:shadow-green-500/25 hover:scale-105 transition-all duration-500 glow group">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-gradient-to-br from-green-400/30 to-green-600/30 p-3 rounded-2xl backdrop-blur-sm border border-green-400/20 group-hover:scale-110 transition-transform">
+              <svg className="w-6 h-6 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
             </div>
+            <div className="text-right">
+              <p className="text-[var(--muted-foreground)] text-sm font-medium mb-1">
+                {activeFunnel ? `${activeFunnel} Conversations` : 'Total Conversations'}
+              </p>
+              <p className="text-3xl font-bold bg-gradient-to-r from-green-400 to-green-300 bg-clip-text text-transparent">
+                {statsUsers.length}
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="glass rounded-2xl p-6 border border-white/10">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-400">Active Chats</p>
-              <p className="text-2xl font-bold text-white">{statsUsers.filter(u => u.status === 'active').length}</p>
-            </div>
-            <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl hover:shadow-blue-500/25 hover:scale-105 transition-all duration-500 glow group">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-gradient-to-br from-blue-400/30 to-blue-600/30 p-3 rounded-2xl backdrop-blur-sm border border-blue-400/20 group-hover:scale-110 transition-transform">
+              <svg className="w-6 h-6 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
+            <div className="text-right">
+              <p className="text-[var(--muted-foreground)] text-sm font-medium mb-1">Active Chats</p>
+              <p className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent">
+                {statsUsers.filter(u => u.status === 'active').length}
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="glass rounded-2xl p-6 border border-white/10">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-400">Pending</p>
-              <p className="text-2xl font-bold text-white">{statsUsers.filter(u => u.status === 'pending').length}</p>
-            </div>
-            <div className="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-2xl flex items-center justify-center">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl hover:shadow-orange-500/25 hover:scale-105 transition-all duration-500 glow group">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-gradient-to-br from-orange-400/30 to-orange-600/30 p-3 rounded-2xl backdrop-blur-sm border border-orange-400/20 group-hover:scale-110 transition-transform">
+              <svg className="w-6 h-6 text-orange-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
+            <div className="text-right">
+              <p className="text-[var(--muted-foreground)] text-sm font-medium mb-1">Pending</p>
+              <p className="text-3xl font-bold bg-gradient-to-r from-orange-400 to-orange-300 bg-clip-text text-transparent">
+                {statsUsers.filter(u => u.status === 'pending').length}
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="glass rounded-2xl p-6 border border-white/10">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-400">Total Messages</p>
-              <p className="text-2xl font-bold text-white">{statsUsers.reduce((sum, user) => sum + user.messageCount, 0)}</p>
-            </div>
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{background: 'var(--gradient-3)'}}>
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl hover:shadow-purple-500/25 hover:scale-105 transition-all duration-500 glow group">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-gradient-to-br from-purple-400/30 to-purple-600/30 p-3 rounded-2xl backdrop-blur-sm border border-purple-400/20 group-hover:scale-110 transition-transform">
+              <svg className="w-6 h-6 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
               </svg>
             </div>
+            <div className="text-right">
+              <p className="text-[var(--muted-foreground)] text-sm font-medium mb-1">Total Messages</p>
+              <p className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-purple-300 bg-clip-text text-transparent">
+                {statsUsers.reduce((sum, user) => sum + user.messageCount, 0)}
+              </p>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div className="glass rounded-2xl p-6 border border-white/10">
+      {/* Active Funnel Summary Card */}
+      {activeFunnel && (
+        <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-400">Active Funnel</p>
-              <p className="text-2xl font-bold text-white">
-                {activeFunnel || 'None'}
-              </p>
+              <p className="text-[var(--muted-foreground)] text-sm font-medium mb-2">Active Funnel</p>
+              <p className="text-2xl font-bold text-[var(--foreground)]">{activeFunnel}</p>
             </div>
             <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{background: 'var(--gradient-2)'}}>
               <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -427,200 +397,265 @@ export default function InstagramDMsPage() {
             </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Timeframe Summary */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="glass rounded-2xl p-6 border border-white/10">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-400">Today</p>
-              <p className="text-2xl font-bold text-white">{timeSummaries.today}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl hover:shadow-blue-500/25 hover:scale-105 transition-all duration-500 glow group">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-gradient-to-br from-blue-400/30 to-blue-600/30 p-3 rounded-2xl backdrop-blur-sm border border-blue-400/20 group-hover:scale-110 transition-transform">
+              <svg className="w-6 h-6 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
             </div>
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{background: 'var(--gradient-2)'}}>
-              <span className="text-white">📅</span>
+            <div className="text-right">
+              <p className="text-[var(--muted-foreground)] text-sm font-medium mb-1">Today</p>
+              <p className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent">
+                {timeSummaries.today}
+              </p>
             </div>
           </div>
-          <p className="text-xs text-gray-400 mt-2">Conversations with messages today</p>
+          <p className="text-xs text-[var(--muted-foreground)]">Conversations with messages today</p>
         </div>
 
-        <div className="glass rounded-2xl p-6 border border-white/10">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-400">Yesterday</p>
-              <p className="text-2xl font-bold text-white">{timeSummaries.yesterday}</p>
+        <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl hover:shadow-green-500/25 hover:scale-105 transition-all duration-500 glow group">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-gradient-to-br from-green-400/30 to-green-600/30 p-3 rounded-2xl backdrop-blur-sm border border-green-400/20 group-hover:scale-110 transition-transform">
+              <svg className="w-6 h-6 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
             </div>
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{background: 'var(--gradient-3)'}}>
-              <span className="text-white">🕒</span>
+            <div className="text-right">
+              <p className="text-[var(--muted-foreground)] text-sm font-medium mb-1">Yesterday</p>
+              <p className="text-3xl font-bold bg-gradient-to-r from-green-400 to-green-300 bg-clip-text text-transparent">
+                {timeSummaries.yesterday}
+              </p>
             </div>
           </div>
-          <p className="text-xs text-gray-400 mt-2">Conversations with messages yesterday</p>
+          <p className="text-xs text-[var(--muted-foreground)]">Conversations with messages yesterday</p>
         </div>
 
-        <div className="glass rounded-2xl p-6 border border-white/10">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-400">This Week</p>
-              <p className="text-2xl font-bold text-white">{timeSummaries.week}</p>
+        <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl hover:shadow-purple-500/25 hover:scale-105 transition-all duration-500 glow group">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-gradient-to-br from-purple-400/30 to-purple-600/30 p-3 rounded-2xl backdrop-blur-sm border border-purple-400/20 group-hover:scale-110 transition-transform">
+              <svg className="w-6 h-6 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
             </div>
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{background: 'var(--gradient-4)'}}>
-              <span className="text-white">📈</span>
+            <div className="text-right">
+              <p className="text-[var(--muted-foreground)] text-sm font-medium mb-1">This Week</p>
+              <p className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-purple-300 bg-clip-text text-transparent">
+                {timeSummaries.week}
+              </p>
             </div>
           </div>
-          <p className="text-xs text-gray-400 mt-2">Conversations with messages this week</p>
+          <p className="text-xs text-[var(--muted-foreground)]">Conversations with messages this week</p>
         </div>
 
-        <div className="glass rounded-2xl p-6 border border-white/10">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-400">This Month</p>
-              <p className="text-2xl font-bold text-white">{timeSummaries.month}</p>
+        <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl hover:shadow-orange-500/25 hover:scale-105 transition-all duration-500 glow group">
+          <div className="flex items-center justify-between mb-4">
+            <div className="bg-gradient-to-br from-orange-400/30 to-orange-600/30 p-3 rounded-2xl backdrop-blur-sm border border-orange-400/20 group-hover:scale-110 transition-transform">
+              <svg className="w-6 h-6 text-orange-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
             </div>
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{background: 'var(--gradient-1)'}}>
-              <span className="text-white">🗓️</span>
+            <div className="text-right">
+              <p className="text-[var(--muted-foreground)] text-sm font-medium mb-1">This Month</p>
+              <p className="text-3xl font-bold bg-gradient-to-r from-orange-400 to-orange-300 bg-clip-text text-transparent">
+                {timeSummaries.month}
+              </p>
             </div>
           </div>
-          <p className="text-xs text-gray-400 mt-2">Conversations with messages this month</p>
+          <p className="text-xs text-[var(--muted-foreground)]">Conversations with messages this month</p>
         </div>
       </div>
 
 
 
       {/* Filters and Search */}
-      <div className="glass rounded-2xl p-6 border border-white/10">
-        <div className="flex flex-col sm:flex-row gap-4">
+      <div className="glass rounded-3xl p-6 border border-[var(--border)]/50 shadow-2xl">
+        <div className="flex flex-col lg:flex-row gap-4">
           <div className="flex-1">
-            <input
-              type="text"
-              placeholder="Search users..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-3 glass border border-white/10 rounded-xl text-white placeholder-[var(--muted-foreground)] focus:ring-2 focus:ring-[var(--primary)] focus:border-[var(--primary)]/50 transition-all"
-            />
+            <label className="block text-sm font-medium text-[var(--muted-foreground)] mb-2">
+              Search Conversations
+            </label>
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search by username or name..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-12 pr-4 py-3 glass border border-[var(--border)]/50 rounded-xl text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:ring-2 focus:ring-[var(--primary)] focus:border-[var(--primary)]/50 transition-all"
+              />
+              <svg className="w-5 h-5 text-[var(--muted-foreground)] absolute left-4 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
           </div>
-          <select
-            value={filterStatus}
-            onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-4 py-3 glass border border-white/10 rounded-xl text-white bg-transparent focus:ring-2 focus:ring-[var(--primary)] focus:border-[var(--primary)]/50 transition-all"
-          >
-            <option value="all">All Status</option>
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
-            <option value="pending">Pending</option>
-          </select>
-          <select
-            value={effectiveFilterFunnel}
-            onChange={(e) => setFilterFunnel(e.target.value)}
-            disabled={!!activeFunnel}
-            className={`px-4 py-3 glass border border-white/10 rounded-xl text-white bg-transparent focus:ring-2 focus:ring-[var(--primary)] focus:border-[var(--primary)]/50 transition-all ${activeFunnel ? 'opacity-50 cursor-not-allowed' : ''}`}
-          >
-            <option value="all">
-              {activeFunnel ? `Filtered by: ${activeFunnel}` : 'All Funnels'}
-            </option>
-            {!activeFunnel && uniqueFunnels.map(funnel => (
-              <option key={funnel} value={funnel}>
-                {funnel}
-              </option>
-            ))}
-          </select>
+          
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="min-w-[160px]">
+              <label className="block text-sm font-medium text-[var(--muted-foreground)] mb-2">
+                Status Filter
+              </label>
+              <select
+                value={filterStatus}
+                onChange={(e) => setFilterStatus(e.target.value)}
+                className="w-full px-4 py-3 glass border border-[var(--border)]/50 rounded-xl text-[var(--foreground)] bg-transparent focus:ring-2 focus:ring-[var(--primary)] focus:border-[var(--primary)]/50 transition-all"
+              >
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+            
+            <div className="min-w-[160px]">
+              <label className="block text-sm font-medium text-[var(--muted-foreground)] mb-2">
+                Funnel Filter
+              </label>
+              <select
+                value={effectiveFilterFunnel}
+                onChange={(e) => setFilterFunnel(e.target.value)}
+                disabled={!!activeFunnel}
+                className={`w-full px-4 py-3 glass border border-[var(--border)]/50 rounded-xl text-[var(--foreground)] bg-transparent focus:ring-2 focus:ring-[var(--primary)] focus:border-[var(--primary)]/50 transition-all ${activeFunnel ? 'opacity-50 cursor-not-allowed' : ''}`}
+              >
+                <option value="all">
+                  {activeFunnel ? `Filtered by: ${activeFunnel}` : 'All Funnels'}
+                </option>
+                {!activeFunnel && uniqueFunnels.map(funnel => (
+                  <option key={funnel} value={funnel}>
+                    {funnel}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Users List */}
-      <div className="glass rounded-2xl border border-white/10 overflow-hidden">
-        <div className="p-6 border-b border-white/10">
+      {/* Conversations List */}
+      <div className="glass rounded-3xl border border-[var(--border)]/50 overflow-hidden shadow-2xl">
+        <div className="p-6 border-b border-[var(--border)]/50 bg-gradient-to-r from-[var(--muted)]/20 to-transparent">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-white">Conversations</h3>
+            <h3 className="text-xl font-semibold text-[var(--foreground)]">Conversations</h3>
             {activeFunnel && (
-              <div className="flex items-center space-x-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium" style={{backgroundColor: 'color-mix(in srgb, var(--primary) 12%, transparent)', color: 'var(--primary)', borderColor: 'color-mix(in srgb, var(--primary) 30%, transparent)', borderWidth: 1}}>
+              <div className="flex items-center gap-3">
+                <span className="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">
                   🎯 {activeFunnel}
                 </span>
-                <span className="text-sm text-gray-400">
-                  ({filteredUsers.length} contacts)
+                <span className="text-sm text-[var(--muted-foreground)]">
+                  {filteredUsers.length} contact{filteredUsers.length !== 1 ? 's' : ''}
                 </span>
               </div>
             )}
           </div>
         </div>
-        <div className="divide-y divide-white/10">
-          {filteredUsers.map((user) => (
-            <div
-              key={user.id}
-              onClick={() => setSelectedUser(user)}
-              className="p-6 hover:bg-white/5 cursor-pointer transition-all"
-            >
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-semibold text-lg" style={{background: 'var(--gradient-3)'}}>
-                  {user.fullName ? user.fullName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) : '@'}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="text-white font-medium">@{user.username}</h4>
-                      {user.fullName && user.fullName !== user.username && (
-                        <p className="text-gray-400 text-sm">{user.fullName}</p>
+        
+        <div className="divide-y divide-[var(--border)]/30">
+          {filteredUsers.length === 0 ? (
+            <div className="p-12 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--muted)]/20 flex items-center justify-center">
+                <svg className="w-8 h-8 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              </div>
+              <h4 className="text-lg font-medium text-[var(--foreground)] mb-2">No conversations found</h4>
+              <p className="text-[var(--muted-foreground)] mb-4">Try adjusting your filters or add a new conversation</p>
+              <button
+                onClick={() => setShowAddModal(true)}
+                className="px-6 py-3 rounded-xl text-sm font-medium text-white shadow-lg hover:scale-105 transition-all glow"
+                style={{background: 'var(--gradient-2)'}}
+              >
+                Add First Conversation
+              </button>
+            </div>
+          ) : (
+            filteredUsers.map((user) => (
+              <div
+                key={user.id}
+                onClick={() => setSelectedUser(user)}
+                className="p-6 hover:bg-[var(--muted)]/10 cursor-pointer transition-all group"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white font-semibold text-lg shadow-lg" style={{background: 'var(--gradient-3)'}}>
+                    {user.fullName ? user.fullName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) : '@'}
+                  </div>
+                  
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <h4 className="text-[var(--foreground)] font-semibold text-lg">@{user.username}</h4>
+                        {user.fullName && user.fullName !== user.username && (
+                          <p className="text-[var(--muted-foreground)] text-sm">{user.fullName}</p>
+                        )}
+                      </div>
+                      <div className="text-right">
+                        <p className="text-[var(--muted-foreground)] text-sm">{formatDateTime(user.lastMessageTime)}</p>
+                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium mt-1 ${
+                          user.status === 'active' ? 'bg-green-500/20 text-green-400 border border-green-500/30' :
+                          user.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30' :
+                          'bg-gray-500/20 text-gray-400 border border-gray-500/30'
+                        }`}>
+                          {user.status}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <p className="text-[var(--muted-foreground)] text-sm mb-3 line-clamp-2">{user.lastMessage}</p>
+                    
+                    {/* Tags and Funnel */}
+                    <div className="flex items-center gap-2 mb-3 flex-wrap">
+                      {user.tags.map((tag, index) => (
+                        <span
+                          key={index}
+                          className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      {user.funnel && (
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20">
+                          🎯 {user.funnel}
+                        </span>
                       )}
                     </div>
-                    <div className="text-right">
-                      <p className="text-gray-400 text-sm">{formatDateTime(user.lastMessageTime)}</p>
-                      <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
-                        user.status === 'active' ? 'bg-green-500/20 text-green-400' :
-                        user.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' :
-                        'bg-gray-500/20 text-gray-400'
-                      }`}>
-                        {user.status}
-                      </span>
+                    
+                    {/* Action buttons and message count */}
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-[var(--muted-foreground)]">{user.messageCount} messages</span>
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={`https://www.instagram.com/direct/t/${user.username}/`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium border transition-all hover:scale-105 shadow-sm bg-[var(--primary)]/10 text-[var(--primary)] border-[var(--primary)]/20 hover:bg-[var(--primary)]/20"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                          </svg>
+                          Message
+                        </a>
+                        <a
+                          href={`https://www.instagram.com/${user.username}/`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium border transition-all hover:scale-105 shadow-sm bg-[var(--accent)]/10 text-[var(--accent-foreground)] border-[var(--accent)]/20 hover:bg-[var(--accent)]/20"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                          </svg>
+                          Profile
+                        </a>
+                      </div>
                     </div>
-                  </div>
-                  <p className="text-gray-300 text-sm mt-1 truncate">{user.lastMessage}</p>
-                  
-                  {/* Action buttons row */}
-                  <div className="flex items-center justify-between mt-3">
-                    <span className="text-xs text-gray-500">{user.messageCount} messages</span>
-                    <div className="flex items-center space-x-2">
-                      <a
-                        href={`https://www.instagram.com/direct/t/${user.username}/`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium border transition-all hover:scale-105 shadow-sm"
-                        style={{background: 'color-mix(in srgb, var(--primary) 12%, transparent)', color: 'var(--primary)', borderColor: 'color-mix(in srgb, var(--primary) 24%, transparent)'}}
-                      >
-                        💬 Message
-                      </a>
-                      <a
-                        href={`https://www.instagram.com/${user.username}/`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium border transition-all hover:scale-105 shadow-sm"
-                        style={{background: 'rgba(58,90,64,0.12)', color: 'var(--accent-foreground)', borderColor: 'rgba(58,90,64,0.24)'}}
-                      >
-                        👤 Profile
-                      </a>
-                    </div>
-                  </div>
-                  
-                  {/* Tags row */}
-                  <div className="flex items-center space-x-2 mt-2">
-                    {user.tags.map((tag, index) => (
-                      <span
-                        key={index}
-                        className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"
-                        style={{backgroundColor: 'color-mix(in srgb, var(--primary) 12%, transparent)', color: 'var(--primary)'}}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                    {user.funnel && (
-                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium" style={{backgroundColor: 'color-mix(in srgb, var(--primary) 12%, transparent)', color: 'var(--primary)'}}>
-                        🎯 {user.funnel}
-                      </span>
-                    )}
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
 

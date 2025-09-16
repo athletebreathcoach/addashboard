@@ -132,9 +132,9 @@ export default function SetupPage() {
             </h3>
             <ol className="text-gray-600 dark:text-gray-400 space-y-2">
               <li>1. Create sample data (above)</li>
-              <li>2. Go to <a href="/subscriptions" className="text-blue-600 hover:underline">Subscriptions</a></li>
-              <li>3. Create your first subscription</li>
-              <li>4. Manage customers and products</li>
+              <li>2. Go to <a href="/instagram-dms" className="text-blue-600 hover:underline">Instagram DMs</a></li>
+              <li>3. Start tracking conversations</li>
+              <li>4. Explore other features</li>
             </ol>
           </div>
 

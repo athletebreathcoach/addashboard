@@ -17,36 +17,12 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
 
   const navigation = [
     {
-      name: 'Dashboard',
-      href: '/',
-      icon: '📊',
-      description: 'Overview'
-    },
-    {
-      name: 'Subscriptions',
-      href: '/subscriptions',
-      icon: '🔄',
-      description: 'Manage subscriptions'
-    },
-    {
-      name: 'Fee Analysis',
-      href: '/fees',
-      icon: '💰',
-      description: 'Fee breakdown'
-    },
-    {
-      name: 'Calendar',
-      href: '/calendar',
-      icon: '📅',
-      description: 'Schedule view'
-    },
-    {
       name: 'Instagram DMs',
       href: '/instagram-dms',
       icon: '💬',
       description: 'Track conversations'
-    }
-    ,{
+    },
+    {
       name: 'IG Ad Tracker',
       href: '/ad-tracker',
       icon: '📈',
@@ -230,7 +206,7 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
                 
                 <div className="ml-6 lg:ml-0">
                   <h2 className="text-2xl font-bold text-[var(--foreground)] gradient-text display-font">
-                    {navigation.find(item => isActive(item.href))?.name || 'Dashboard'}
+                    {navigation.find(item => isActive(item.href))?.name || 'Instagram DMs'}
                   </h2>
                 </div>
               </div>

@@ -134,10 +134,10 @@ export default function TestStripePage() {
           but the subscriptions will be managed locally to avoid Stripe fees.
         </p>
         <a 
-          href="/subscriptions" 
+          href="/instagram-dms" 
           className="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition-colors"
         >
-          Go to Subscriptions Page
+          Go to Instagram DMs
         </a>
       </div>
 
