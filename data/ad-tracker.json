@@ -1,0 +1,79 @@
+[
+  {
+    "date": "2025-08-11",
+    "adspend": 20,
+    "profileViews": 145,
+    "followers": 22,
+    "messagesSent": 3,
+    "calls15Booked": 1,
+    "calls15Taken": 1,
+    "calls60Booked": 0,
+    "calls60Taken": 2,
+    "newClients": 1,
+    "contractedRevenue": 1000,
+    "collectedRevenue": 500
+  },
+  {
+    "date": "2025-08-14",
+    "adspend": 40,
+    "profileViews": 4,
+    "followers": 2,
+    "messagesSent": 1,
+    "calls60Taken": 2,
+    "contractedRevenue": 300,
+    "newClients": 1,
+    "collectedRevenue": 100
+  },
+  {
+    "date": "2025-08-16",
+    "adspend": 4,
+    "profileViews": 4,
+    "followers": 4,
+    "messagesSent": 4,
+    "newClients": 4,
+    "calls60Taken": 4,
+    "calls15Taken": 4
+  },
+  {
+    "date": "2025-08-26",
+    "adspend": 3,
+    "profileViews": 3,
+    "calls15Taken": 3,
+    "calls15Booked": 3,
+    "messagesSent": 3,
+    "followers": 3,
+    "calls60Booked": 3,
+    "calls60Taken": 3,
+    "newClients": 3,
+    "contractedRevenue": 300,
+    "collectedRevenue": 100
+  },
+  {
+    "date": "2025-08-29",
+    "adspend": 2,
+    "profileViews": 2,
+    "calls15Taken": 2,
+    "calls15Booked": 2,
+    "messagesSent": 2,
+    "followers": 2,
+    "calls60Booked": 2,
+    "calls60Taken": 2,
+    "newClients": 2,
+    "contractedRevenue": 300,
+    "collectedRevenue": 200
+  },
+  {
+    "date": "2025-08-30",
+    "adspend": 2,
+    "profileViews": 2,
+    "calls15Taken": 2,
+    "calls15Booked": 2,
+    "messagesSent": 2,
+    "followers": 2,
+    "calls60Booked": 2,
+    "calls60Taken": 2,
+    "newClients": 2,
+    "contractedRevenue": 2,
+    "collectedRevenue": 2
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "John Smith",
+    "email": "john@example.com",
+    "phone": "+1-555-0123",
+    "id": "cust_1754069776985_g8yyjlfql",
+    "created": 1754069776,
+    "updated": 1754069776
+  },
+  {
+    "name": "Sarah Johnson",
+    "email": "sarah@example.com",
+    "phone": "+1-555-0124",
+    "id": "cust_1754069781028_3vbsbay3m",
+    "created": 1754069781,
+    "updated": 1754069781
+  },
+  {
+    "name": "Mike Wilson",
+    "email": "mike@example.com",
+    "phone": "+1-555-0125",
+    "id": "cust_1754069785492_taqfwegw9",
+    "created": 1754069785,
+    "updated": 1754069785
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Basic Plan",
+    "description": "Essential features for small businesses",
+    "active": true,
+    "id": "prod_1754069789520_x1tz5018w",
+    "created": 1754069789,
+    "updated": 1754069789,
+    "prices": [
+      {
+        "product_id": "prod_1754069789520_x1tz5018w",
+        "nickname": "Monthly",
+        "unit_amount": 2900,
+        "currency": "usd",
+        "recurring": {
+          "interval": "month",
+          "interval_count": 1
+        },
+        "active": true,
+        "id": "price_1754069799660_f9kqvzbx4",
+        "created": 1754069799,
+        "updated": 1754069799
+      }
+    ]
+  }
+]

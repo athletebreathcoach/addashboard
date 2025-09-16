@@ -1,0 +1,19 @@
+[
+  {
+    "customer_id": "cus_Jb9kzw1F8TXYrr",
+    "status": "active",
+    "current_period_start": 1754070349,
+    "current_period_end": 1754070349,
+    "items": [
+      {
+        "id": "item_1754070349952_8bbvdw8p4",
+        "price_id": "price_1QFzODR5MRvaAbcpzfCBtvJ3",
+        "quantity": 1
+      }
+    ],
+    "metadata": {},
+    "id": "sub_1754070349953_mn2fq89bl",
+    "created": 1754070349,
+    "updated": 1754070349
+  }
+]

@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+:root {
+  /* Middle-earth inspired dark theme */
+  --background: #0b0f0a; /* deep forest night */
+  --foreground: #f5f2e8; /* parchment */
+  --card: #141a12; /* moss shadow */
+  --card-foreground: #f5f2e8;
+  --popover: #141a12;
+  --popover-foreground: #f5f2e8;
+  --primary: #2d6a4f; /* forest green */
+  --primary-foreground: #e7e2cf;
+  --secondary: #2a2f24; /* olive bark */
+  --secondary-foreground: #e7e2cf;
+  --muted: #313628; /* lichen */
+  --muted-foreground: #a6a087;
+  --accent: #3a5a40; /* moss */
+  --accent-foreground: #e7e2cf;
+  --destructive: #a33a2a; /* dark red clay */
+  --destructive-foreground: #f5f2e8;
+  --border: #2f352a;
+  --input: #2f352a;
+  --ring: var(--primary); /* the One Ring hue follows primary */
+  --radius: 0.5rem;
+
+  /* Earthen gradients */
+  --gradient-1: linear-gradient(135deg, #3a5a40 0%, #1b4332 100%); /* moss → deep emerald */
+  --gradient-2: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%); /* forest green → deep emerald */
+  --gradient-3: linear-gradient(135deg, #d4c89a 0%, #bda35a 100%); /* parchment → gold */
+  --gradient-4: linear-gradient(135deg, #5c6b37 0%, #3a5a40 100%); /* olive → moss */
+  --gradient-5: linear-gradient(135deg, #c9b67a 0%, #8c6a2f 100%); /* warm golds */
+}
+
+[data-theme="light"] {
+  /* Light mode theme - Lapis Lazuli color scheme */
+  --background: #ebf2faff; /* alice-blue background */
+  --foreground: #05668dff; /* lapis-lazuli text */
+  --card: #ffffff; /* white cards */
+  --card-foreground: #05668dff; /* lapis-lazuli text on white cards */
+  --popover: #ffffff;
+  --popover-foreground: #05668dff;
+  --primary: #05668dff; /* lapis-lazuli primary */
+  --primary-foreground: #ffffff;
+  --secondary: #f8fafc; /* very light gray */
+  --secondary-foreground: #427aa1ff; /* ucla-blue secondary text */
+  --muted: #f1f5f9; /* light muted background */
+  --muted-foreground: #427aa1ff; /* ucla-blue muted text */
+  --accent: #679436ff; /* asparagus accent */
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626; /* red */
+  --destructive-foreground: #ffffff;
+  --border: #427aa1ff; /* ucla-blue border */
+  --input: #f8fafc; /* light input background */
+  --ring: var(--primary);
+  --radius: 0.5rem;
+
+  /* Light mode gradients using the color scheme */
+  --gradient-1: linear-gradient(135deg, #05668dff 0%, #427aa1ff 100%); /* lapis-lazuli to ucla-blue */
+  --gradient-2: linear-gradient(135deg, #427aa1ff 0%, #05668dff 100%); /* ucla-blue to lapis-lazuli */
+  --gradient-3: linear-gradient(135deg, #679436ff 0%, #a5be00ff 100%); /* asparagus to apple-green */
+  --gradient-4: linear-gradient(135deg, #a5be00ff 0%, #679436ff 100%); /* apple-green to asparagus */
+  --gradient-5: linear-gradient(135deg, #05668dff 0%, #679436ff 100%); /* lapis-lazuli to asparagus */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: radial-gradient(1200px 600px at 20% -10%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 60%),
+              radial-gradient(1200px 800px at 120% 10%, rgba(58,90,64,0.08), transparent 60%),
+              var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  overflow-x: hidden;
+}
+
+[data-theme="light"] body {
+  background: radial-gradient(1200px 600px at 20% -10%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 60%),
+              radial-gradient(1200px 800px at 120% 10%, rgba(103,148,54,0.05), transparent 60%),
+              var(--background);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f352a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4231;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #427aa1ff;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #05668dff;
+}
+
+/* Smooth animations */
+* {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(20, 26, 18, 0.7);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(189, 163, 90, 0.08);
+}
+
+[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(66, 122, 161, 0.3);
+  box-shadow: 0 1px 3px rgba(5, 102, 141, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #d4c89a 0%, #bda35a 50%, #8c6a2f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .gradient-text {
+  background: linear-gradient(135deg, #05668dff 0%, #427aa1ff 50%, #679436ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Glow effect */
+.glow {
+  box-shadow: 0 0 20px rgba(189, 163, 90, 0.22);
+}
+
+.glow:hover {
+  box-shadow: 0 0 30px rgba(189, 163, 90, 0.34);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 25px rgba(58, 90, 64, 0.3);
+}
+
+[data-theme="light"] .glow {
+  box-shadow: 0 0 20px rgba(5, 102, 141, 0.15);
+}
+
+[data-theme="light"] .glow:hover {
+  box-shadow: 0 0 30px rgba(5, 102, 141, 0.25);
+}
+
+[data-theme="light"] .glow-hover:hover {
+  box-shadow: 0 0 25px rgba(5, 102, 141, 0.2);
+}
+
+/* Light mode specific input and form styles */
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+  background-color: var(--input);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+[data-theme="light"] input:focus,
+[data-theme="light"] textarea:focus,
+[data-theme="light"] select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(5, 102, 141, 0.1);
+}
+
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* Ensure white text on colored backgrounds is visible */
+[data-theme="light"] .text-white {
+  color: var(--foreground) !important;
+}
+
+/* Fix any remaining white text issues */
+[data-theme="light"] .text-white-important {
+  color: var(--foreground) !important;
+}
+
+/* Display font for headings */
+h1, h2, h3, .display-font {
+  font-family: var(--font-cinzel), Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+/* Text overflow utilities */
+.text-overflow-safe {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Responsive text utilities */
+.text-responsive-xs {
+  font-size: clamp(0.75rem, 2vw, 0.875rem);
+}
+
+.text-responsive-sm {
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+}
+
+.text-responsive-base {
+  font-size: clamp(1rem, 3vw, 1.125rem);
+}
+
+.text-responsive-lg {
+  font-size: clamp(1.125rem, 3.5vw, 1.25rem);
+}
+
+.text-responsive-xl {
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+}
+
+.text-responsive-2xl {
+  font-size: clamp(1.5rem, 5vw, 1.875rem);
+}
+
+.text-responsive-3xl {
+  font-size: clamp(1.875rem, 6vw, 2.25rem);
+}
+
+/* Container utilities */
+.container-responsive {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Grid utilities for better responsive behavior */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .grid-responsive {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Flex utilities for better text handling */
+.flex-text-safe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Card utilities */
+.card-compact {
+  padding: 1rem;
+  border-radius: 1rem;
+}
+
+@media (max-width: 768px) {
+  .card-compact {
+    padding: 0.75rem;
+  }
+}
+
+/* Number formatting utilities */
+.number-safe {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

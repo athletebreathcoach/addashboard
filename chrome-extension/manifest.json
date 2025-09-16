@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram DM Tracker",
+  "version": "1.0",
+  "description": "Track Instagram DMs and save user profiles to your dashboard",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://personaldash-l5kcgjs58-zack-athletebreats-projects.vercel.app/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Instagram DM Tracker"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["IGDMLOGO.png"],
+      "matches": ["https://www.instagram.com/*"]
+    }
+  ]
+}
